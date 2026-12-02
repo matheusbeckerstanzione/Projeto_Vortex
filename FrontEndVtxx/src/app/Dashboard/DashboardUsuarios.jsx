@@ -107,9 +107,10 @@ export default function DashboardUsuarios({ onShowToast }) {
       // 1. Atualiza a solicitação para APROVADA
       await userService.avaliarSolicitacao(modalAprovar.id, 'APROVADA');
 
-      // 2. Cadastra o usuário com o perfil selecionado
+      // 2. Cadastra o usuário com o perfil selecionado e já gera o convite
+      let usuarioCriado = null;
       try {
-        await userService.cadastrarUsuario({
+        usuarioCriado = await userService.cadastrarUsuario({
           nome: modalAprovar.nome,
           email: modalAprovar.email,
           perfil: perfilAprovacao,
@@ -122,7 +123,11 @@ export default function DashboardUsuarios({ onShowToast }) {
         onShowToast(`Solicitação de ${modalAprovar.nome} aprovada com perfil ${perfilAprovacao}!`);
       }
       setModalAprovar(null);
-      carregarDados();
+      await carregarDados();
+
+      if (usuarioCriado?.id) {
+        await handleGerarConvite(usuarioCriado);
+      }
     } catch (e) {
       if (onShowToast) onShowToast('Erro ao aprovar solicitação: ' + e.message);
     } finally {
@@ -402,7 +407,7 @@ export default function DashboardUsuarios({ onShowToast }) {
                           : '—'}
                       </td>
                       <td style={{ textAlign: 'right', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
-                        {activeTab === 'usuarios' && (
+                        {activeTab === 'usuarios' && u.status === 'CONVIDADO' && (
                           <button
                             type="button"
                             className="users-action-btn activate"

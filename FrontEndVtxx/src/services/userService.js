@@ -68,7 +68,7 @@ export const userService = {
    * Gera um convite de ativação para um usuário
    * POST /convites
    */
-  criarConvite: async (usuarioId, diasValidade = 7) => {
+  criarConvite: async (usuarioId, diasValidade = 6) => {
     const expiraEm = new Date(Date.now() + diasValidade * 24 * 60 * 60 * 1000).toISOString();
     return await api.post('/convites', {
       usuarioId,

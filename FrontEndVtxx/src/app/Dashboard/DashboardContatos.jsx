@@ -1147,20 +1147,6 @@ export default function DashboardContatos({ initialMenu = 'inicio' }) {
                 </div>
                 <div className="panel-header">
                   <h3 className="panel-title">Perfil unificado</h3>
-                  <div style={{ display: 'flex', gap: '6px' }}>
-                    <button className="btn-edit" onClick={handleOpenEdit} title="Editar dados consolidados">
-                      Editar
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-edit"
-                      style={{ color: '#dc2626', borderColor: '#fca5a5' }}
-                      onClick={() => setIsDeleteModalOpen(true)}
-                      title="Excluir contato"
-                    >
-                      Excluir
-                    </button>
-                  </div>
                 </div>
 
                 {/* Profile Identity Card */}
@@ -1176,6 +1162,55 @@ export default function DashboardContatos({ initialMenu = 'inicio' }) {
                 </div>
 
                 <div className="profile-status-badges">
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <button
+                      type="button"
+                      className="btn-edit"
+                      onClick={handleOpenEdit}
+                      title="Editar dados consolidados"
+                      aria-label="Editar dados consolidados"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '28px',
+                        height: '28px',
+                        padding: 0,
+                        borderRadius: '8px',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-edit"
+                      onClick={() => setIsDeleteModalOpen(true)}
+                      title="Excluir contato"
+                      aria-label="Excluir contato"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '28px',
+                        height: '28px',
+                        padding: 0,
+                        borderRadius: '8px',
+                        color: '#dc2626',
+                        borderColor: '#fca5a5',
+                      }}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                      </svg>
+                    </button>
+                  </div>
                   {selectedContact.statusType === 'unified' ? (
                     <span className="status-badge unified small">
                       <span className="status-dot"></span>
