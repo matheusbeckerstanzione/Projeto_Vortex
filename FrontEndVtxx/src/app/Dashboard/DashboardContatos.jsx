@@ -247,15 +247,17 @@ export default function DashboardContatos({ initialMenu = 'inicio' }) {
   ].filter(({ value }) => value);
 
   // Abrir modal de edição
-  const handleOpenEdit = () => {
-    if (!selectedContact) return;
+  const handleOpenEdit = (contact = selectedContact) => {
+    const target = contact?.id ? contact : selectedContact;
+    if (!target) return;
+    setSelectedContactId(target.id);
     setEditForm({
-      name: selectedContact.name === UNNAMED_CONTACT_LABEL ? '' : selectedContact.name,
-      company: selectedContact.company,
-      email: selectedContact.email ?? '',
-      phone: selectedContact.phone,
-      location: selectedContact.location,
-      segment: selectedContact.segment
+      name: target.name === UNNAMED_CONTACT_LABEL ? '' : target.name,
+      company: target.company,
+      email: target.email ?? '',
+      phone: target.phone,
+      location: target.location,
+      segment: target.segment
     });
     setIsEditModalOpen(true);
   };
@@ -1078,16 +1080,72 @@ export default function DashboardContatos({ initialMenu = 'inicio' }) {
                                 </div>
                               </td>
                               <td className="td-status">
-                                {contact.statusType === 'unified' ? (
-                                  <span className="status-badge unified">
-                                    <span className="status-dot"></span>
-                                    Unificado
-                                  </span>
-                                ) : (
-                                  <span className="status-badge review">
-                                    Em revisão
-                                  </span>
-                                )}
+                                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
+                                  <button
+                                    type="button"
+                                    className="btn-edit"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleOpenEdit(contact);
+                                    }}
+                                    title="Editar contato"
+                                    aria-label="Editar contato"
+                                    style={{
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      width: '26px',
+                                      height: '26px',
+                                      padding: 0,
+                                      borderRadius: '7px',
+                                    }}
+                                  >
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <path d="M12 20h9" />
+                                      <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                    </svg>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn-edit"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSelectedContactId(contact.id);
+                                      setIsDeleteModalOpen(true);
+                                    }}
+                                    title="Excluir contato"
+                                    aria-label="Excluir contato"
+                                    style={{
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      width: '26px',
+                                      height: '26px',
+                                      padding: 0,
+                                      borderRadius: '7px',
+                                      color: '#dc2626',
+                                      borderColor: '#fca5a5',
+                                    }}
+                                  >
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <polyline points="3 6 5 6 21 6" />
+                                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                      <path d="M10 11v6" />
+                                      <path d="M14 11v6" />
+                                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                    </svg>
+                                  </button>
+                                  {contact.statusType === 'unified' ? (
+                                    <span className="status-badge unified">
+                                      <span className="status-dot"></span>
+                                      Unificado
+                                    </span>
+                                  ) : (
+                                    <span className="status-badge review">
+                                      Em revisão
+                                    </span>
+                                  )}
+                                </div>
                               </td>
                             </tr>
                           );
@@ -1162,55 +1220,6 @@ export default function DashboardContatos({ initialMenu = 'inicio' }) {
                 </div>
 
                 <div className="profile-status-badges">
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <button
-                      type="button"
-                      className="btn-edit"
-                      onClick={handleOpenEdit}
-                      title="Editar dados consolidados"
-                      aria-label="Editar dados consolidados"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '28px',
-                        height: '28px',
-                        padding: 0,
-                        borderRadius: '8px',
-                      }}
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-edit"
-                      onClick={() => setIsDeleteModalOpen(true)}
-                      title="Excluir contato"
-                      aria-label="Excluir contato"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '28px',
-                        height: '28px',
-                        padding: 0,
-                        borderRadius: '8px',
-                        color: '#dc2626',
-                        borderColor: '#fca5a5',
-                      }}
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="3 6 5 6 21 6" />
-                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                        <path d="M10 11v6" />
-                        <path d="M14 11v6" />
-                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                      </svg>
-                    </button>
-                  </div>
                   {selectedContact.statusType === 'unified' ? (
                     <span className="status-badge unified small">
                       <span className="status-dot"></span>
